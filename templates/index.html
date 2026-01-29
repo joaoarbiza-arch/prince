@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron mt-4 text-center">
+    <h1 class="display-4">Taller de Rectificados</h1>
+    <p class="lead">Sistema de gestión de clientes, productos, servicios y ordenes de trabajo.</p>
+    <hr class="my-4">
+    <div class="d-flex justify-content-center gap-3">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('create_order') }}" role="button">Nueva Orden</a>
+        <a class="btn btn-outline-primary btn-lg" href="{{ url_for('list_clients') }}" role="button">Clientes</a>
+        <a class="btn btn-outline-primary btn-lg" href="{{ url_for('list_orders') }}" role="button">Ordenes</a>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text">Administrar cartera de clientes.</p>
+                <a href="{{ url_for('list_clients') }}" class="btn btn-primary">Ir a Clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Inventario</h5>
+                <p class="card-text">Gestionar productos y servicios.</p>
+                <a href="{{ url_for('list_products') }}" class="btn btn-primary">Productos</a>
+                <a href="{{ url_for('list_services') }}" class="btn btn-secondary">Servicios</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Ordenes Recientes</h5>
+                <p class="card-text">Ver historial de trabajos.</p>
+                <a href="{{ url_for('list_orders') }}" class="btn btn-primary">Ver Ordenes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

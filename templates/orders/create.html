@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Nueva Orden</h2>
+<form method="POST" enctype="multipart/form-data" id="orderForm">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="mb-3">
+        <label for="client_id" class="form-label">Cliente</label>
+        <select class="form-select" name="client_id" required>
+            <option value="">Seleccione un cliente</option>
+            {% for client in clients %}
+            <option value="{{ client.id }}">{{ client.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <h4>Items</h4>
+    <table class="table" id="itemsTable">
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Item</th>
+                <th>Cantidad</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Items will be added here -->
+        </tbody>
+    </table>
+    <button type="button" class="btn btn-secondary mb-3" onclick="addItem()">Agregar Item</button>
+
+    <div class="mb-3">
+        <label for="images" class="form-label">Imágenes (Tomar foto o subir)</label>
+        <input type="file" class="form-control" name="images" multiple accept="image/*" capture="environment">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Crear Orden</button>
+</form>
+
+<script>
+    const products = {{ products | tojson }};
+    const services = {{ services | tojson }};
+    let itemCount = 0;
+
+    function addItem() {
+        const rowId = itemCount++;
+        const row = `
+            <tr id="row-${rowId}">
+                <td>
+                    <select class="form-select" name="items-${rowId}-type" onchange="updateItems(${rowId})" required>
+                        <option value="">Tipo</option>
+                        <option value="product">Producto</option>
+                        <option value="service">Servicio</option>
+                    </select>
+                </td>
+                <td>
+                    <select class="form-select" name="items-${rowId}-id" required>
+                        <option value="">Seleccione</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="number" class="form-control" name="items-${rowId}-quantity" value="1" min="1" required>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removeItem(${rowId})">X</button>
+                </td>
+            </tr>
+        `;
+        document.getElementById('itemsTable').querySelector('tbody').insertAdjacentHTML('beforeend', row);
+    }
+
+    function updateItems(rowId) {
+        const typeSelect = document.querySelector(`select[name="items-${rowId}-type"]`);
+        const itemSelect = document.querySelector(`select[name="items-${rowId}-id"]`);
+        const type = typeSelect.value;
+
+        itemSelect.innerHTML = '<option value="">Seleccione</option>';
+
+        let data = [];
+        if (type === 'product') data = products;
+        else if (type === 'service') data = services;
+
+        data.forEach(item => {
+            const option = document.createElement('option');
+            option.value = item.id;
+            option.textContent = `${item.name} ($${item.price})`;
+            itemSelect.appendChild(option);
+        });
+    }
+
+    function removeItem(rowId) {
+        document.getElementById(`row-${rowId}`).remove();
+    }
+</script>
+{% endblock %}
